@@ -1,282 +1,1855 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="my" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relaxforyou - Starlink စက်နံပါတ် စစ်ဆေးခြင်းနှင့် အကောင့်ချိတ်ဆက်ခြင်း</title>
-    <style>
-        @import url('https://googleapis.com');
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Noto Sans Myanmar', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STARLINK MM // Billing, Transfer & Hardware Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk (Aerospace/Web3 feel), and Padauk (Crisp Burmese rendering) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Padauk:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-        body {
-            background-color: #0b0f19;
-            color: #e2e8f0;
-            line-height: 1.8;
-            padding: 20px;
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Padauk', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'Padauk', 'sans-serif'],
+            burmese: ['Padauk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              950: '#000000',
+              900: '#07090E',
+              850: '#0C1018',
+              800: '#121824',
+              border: 'rgba(255, 255, 255, 0.12)',
+            },
+            starlink: {
+              accent: '#38BDF8',
+              glow: 'rgba(56, 189, 248, 0.18)',
+            }
+          }
         }
+      }
+    };
+  </script>
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background-color: #131a2a;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            border: 1px solid #1e293b;
-        }
+  <style>
+    /* Custom Starlink Deep Space Background & Orbital Grid */
+    body {
+      background-color: #000000;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Padauk', sans-serif;
+      overflow-x: hidden;
+    }
 
-        header {
-            text-align: center;
-            border-bottom: 2px solid #2563eb;
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
+    /* Subtle Starfield & Orbital Arc Canvas Effect */
+    .starfield-bg {
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(255, 255, 255, 0.55) 1px, transparent 0),
+        radial-gradient(1px 1px at 38% 12%, rgba(255, 255, 255, 0.35) 1px, transparent 0),
+        radial-gradient(1.5px 1.5px at 72% 18%, rgba(56, 189, 248, 0.65) 1px, transparent 0),
+        radial-gradient(1px 1px at 88% 35%, rgba(255, 255, 255, 0.45) 1px, transparent 0),
+        radial-gradient(1px 1px at 24% 62%, rgba(255, 255, 255, 0.3) 1px, transparent 0),
+        radial-gradient(1.5px 1.5px at 64% 78%, rgba(255, 255, 255, 0.4) 1px, transparent 0),
+        radial-gradient(1px 1px at 91% 84%, rgba(56, 189, 248, 0.5) 1px, transparent 0);
+      background-size: 650px 650px;
+    }
 
-        .brand-name {
-            font-size: 28px;
-            font-weight: 700;
-            color: #38bdf8;
-            letter-spacing: 1px;
-        }
+    .orbital-horizon {
+      background: radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.05) 45%, rgba(0, 0, 0, 0) 75%);
+    }
 
-        .subtitle {
-            font-size: 16px;
-            color: #94a3b8;
-            margin-top: 5px;
-        }
+    /* Glassmorphic Starlink Panels */
+    .sl-card {
+      background: linear-gradient(180deg, rgba(18, 24, 36, 0.72) 0%, rgba(8, 11, 17, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-        .step-card {
-            background-color: #1e293b;
-            border-left: 4px solid #38bdf8;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
+    .sl-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 35px -10px rgba(56, 189, 248, 0.12);
+    }
 
-        .step-title {
-            font-size: 19px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 12px;
-        }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
 
-        ul, ol {
-            padding-left: 22px;
-            margin-bottom: 10px;
-        }
-
-        li {
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-
-        code {
-            background-color: #0f172a;
-            color: #38bdf8;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 14px;
-        }
-
-        .status-box {
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-top: 10px;
-            font-size: 14.5px;
-        }
-
-        .status-free {
-            background-color: rgba(16, 185, 129, 0.15);
-            border: 1px solid #10b981;
-            color: #6ee7b7;
-        }
-
-        .status-assigned {
-            background-color: rgba(245, 158, 11, 0.15);
-            border: 1px solid #f59e0b;
-            color: #fcd34d;
-        }
-
-        .status-banned {
-            background-color: rgba(239, 68, 68, 0.15);
-            border: 1px solid #ef4444;
-            color: #fca5a5;
-        }
-
-        .btn-check {
-            display: inline-block;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-weight: 600;
-            margin-top: 15px;
-            transition: background 0.3s;
-        }
-
-        .btn-check:hover {
-            background-color: #1d4ed8;
-        }
-
-        .checker-tool {
-            background-color: #0f172a;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 25px;
-            border: 1px solid #334155;
-        }
-
-        .checker-tool h3 {
-            margin-bottom: 10px;
-            color: #38bdf8;
-            font-size: 17px;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        input[type="text"] {
-            flex: 1;
-            min-width: 220px;
-            padding: 10px 14px;
-            border-radius: 6px;
-            border: 1px solid #475569;
-            background-color: #1e293b;
-            color: #fff;
-            font-size: 15px;
-        }
-
-        button {
-            padding: 10px 20px;
-            background-color: #10b981;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        button:hover {
-            background-color: #059669;
-        }
-
-        #formatResult {
-            margin-top: 12px;
-            font-size: 14.5px;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 15px;
-            border-top: 1px solid #1e293b;
-            font-size: 13.5px;
-            color: #64748b;
-        }
-    </style>
+    /* Pulse Dot for Web3 / Satellite Telemetry */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .telemetry-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #22C55E;
+      animation: pulse-ring 2s infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="starfield-bg min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-<div class="container">
-    <header>
-        <div class="brand-name">Relaxforyou</div>
-        <div class="subtitle">Starlink စက်နံပါတ် စစ်ဆေးခြင်းနှင့် အကောင့်ချိတ်ဆက်ခြင်း အဆင့်ဆင့် လမ်းညွှန်</div>
-    </header>
-
-    <!-- Step 1 -->
-    <div class="step-card">
-        <div class="step-title">အဆင့် (၁) - စက်နံပါတ် (Starlink Identifier) ရှာဖွေခြင်း</div>
-        <p>စက်တစ်လုံး အကောင့်ချိတ်ထားခြင်း ရှိ/မရှိ နှင့် ဘန်း (Blacklist) ခံထားရခြင်း ရှိ/မရှိ စစ်ဆေးရန် အောက်ပါနံပါတ် ၃ မျိုးထဲမှ တစ်ခုကို ဦးစွာရယူပါ-</p>
-        <ul>
-            <li><strong>Kit Serial Number:</strong> စက်ဘူးခွံဘေးဘက် စတစ်ကာပေါ်ရှိ <code>KIT</code> ဖြင့်စသော နံပါတ် (ဥပမာ - <code>KIT00000000</code>)။</li>
-            <li><strong>Dish Serial Number:</strong> စလောင်းဗန်း (Dish) နောက်ကျောဘက်တွင် ရိုက်နှိပ်ထားသော Serial နံပါတ် (ဥပမာ - <code>2ABC...</code>)။</li>
-            <li><strong>Terminal ID:</strong> စက်ကို မီးဖွင့်ပြီး Starlink App ထဲဝင်ကာ <strong>Settings > Advanced</strong> (သို့မဟုတ် <strong>i</strong> အိုင်ကွန်) အောက်ရှိ <strong>STARLINK</strong> ခေါင်းစဉ်အောက်မှ ID နံပါတ်။ <em>(မှတ်ချက် - ရှေ့ဆုံးမှ <code>ut</code> စာလုံး ၂ လုံးကို ဖြုတ်ပြီး နောက်ကနံပါတ်များကိုသာ ယူရမည်။)</em></li>
-        </ul>
-    </div>
-
-    <!-- Step 2 -->
-    <div class="step-card">
-        <div class="step-title">အဆင့် (၂) - Starlink App ဖြင့် စက်အခြေအနေ ဦးစွာစစ်ဆေးခြင်း</div>
-        <ol>
-            <li>စက်ကို မီးပလပ်ထိုးပြီး ကောင်းကင်မြင်ကွင်းရှင်းသည့် နေရာတွင် ၁၀ မိနစ်ခန့် ထားပါ။</li>
-            <li>ဖုန်းဖြင့် Starlink Wi-Fi ချိတ်ဆက်ပြီး <strong>Starlink App</strong> ထဲ ဝင်ကြည့်ပါ။</li>
-            <li>ပင်မစာမျက်နှာတွင် <code>Disconnected - Activate Service</code> သို့မဟုတ် <code>Online</code> ပြနေပါက စက်၏ Hardware ကောင်းမွန်ပါသည်။</li>
-            <li>အကောင့်မချိတ်ရသေးဘဲ <code>Restricted</code> သို့မဟုတ် <code>Service Disabled</code> ပြနေပါက စက်ကို ကန့်သတ်ပိတ်ပင် (Banned) ထားပြီး ဖြစ်ပါသည်။</li>
-        </ol>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="step-card">
-        <div class="step-title">အဆင့် (၃) - တရားဝင် ဝက်ဘ်ဆိုက်တွင် စက်နံပါတ် စစ်ဆေးခြင်း</div>
-        <ol>
-            <li>အောက်ပါ ခလုတ်မှတစ်ဆင့် တရားဝင် <strong>Starlink Activate</strong> စာမျက်နှာ (<code>https://starlink.com</code>) ကို ဖွင့်ပါ။</li>
-            <li><strong>Starlink Identifier</strong> အကွက်ထဲတွင် အဆင့် (၁) မှ ရရှိထားသော နံပါတ်ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</li>
-            <li><strong>Continue</strong> (သို့မဟုတ် <strong>New Account</strong>) ကို နှိပ်ပါ။</li>
-        </ol>
-        <a href="https://starlink.com" target="_blank" class="btn-check">Starlink Activate စာမျက်နှာသို့ သွားရန် ↗</a>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="step-card">
-        <div class="step-title">အဆင့် (၄) - ပေါ်လာသော ရလဒ်စာသားအလိုက် အဖြေခွဲခြားခြင်း</div>
+  <!-- TOP STICKY AEROSPACE / WEB3 NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
         
-        <div class="status-box status-free">
-            <strong>၁။ လိပ်စာထည့်ခိုင်းသည့် အဆင့် (Service Address) ရောက်သွားလျှင် -</strong><br>
-            စက်သည် တခြားအကောင့်နှင့် ချိတ်ထားခြင်း မရှိဘဲ လွတ်နေပါသည်။ အကောင့်အသစ်ဖွင့်၍ ချိတ်ဆက်အသုံးပြုနိုင်ပါပြီ။
-        </div>
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-lg border border-white/20 bg-white/5 flex items-center justify-center group-hover:border-sky-400/60 transition">
+            <!-- Minimalist Satellite Dish Orbit Icon -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 20L20 4" stroke-linecap="round"/>
+              <path d="M13 4H20V11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 11C4 15.9706 8.02944 20 13 20" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold tracking-[0.22em] text-sm sm:text-base text-white">STARLINK <span class="text-sky-400">MM</span></span>
+            <span class="text-[10px] tracking-widest uppercase text-slate-400 hidden sm:block">Billing &amp; Transfer Index</span>
+          </div>
+        </a>
 
-        <div class="status-box status-assigned">
-            <strong>၂။ "Device already assigned to an existing account" ပေါ်လျှင် -</strong><br>
-            တခြားအကောင့်တစ်ခုနှင့် ချိတ်ဆက်ထားပြီးသား ဖြစ်နေပါသည်။ မူလပိုင်ရှင်ဘက်မှ Transfer (အကောင့်ဖြုတ်ပေးခြင်း) လုပ်ပေးမှသာ သုံးနိုင်ပါမည်။
-        </div>
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden lg:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full p-1">
+          <a href="#billing-portal" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 hover:bg-sky-500/20 transition">
+            Billing Portal
+          </a>
+          <a href="#transfer-guide" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">
+            Transfer &amp; Reset လမ်းညွှန်
+          </a>
+          <a href="#service-plans" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">
+            Service Plans &amp; ဈေးနှုန်း
+          </a>
+          <a href="#hardware-models" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">
+            Model &amp; Used Price များ
+          </a>
+          <a href="#billing-calculator" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">
+            Billing တွက်ချက်စက်
+          </a>
+          <button type="button" onclick="toggleSupportChat(true)" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-300 hover:text-white hover:bg-emerald-500/15 transition inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Live Support</span>
+          </button>
+        </nav>
 
-        <div class="status-box status-banned">
-            <strong>၃။ "Invalid Device ID" သို့မဟုတ် "Starlink Identifier is invalid" ပေါ်လျှင် -</strong><br>
-            စက်နံပါတ် မှန်ကန်ပါလျက် ဤစာပေါ်နေပါက SpaceX မှ အပြီးတိုင် ဘန်းထားခြင်း (Blacklisted) သို့မဟုတ် ဒေသကန့်သတ်ခြင်း (Regional Lock) ခံထားရခြင်း ဖြစ်ပါသည်။ Blacklisted ဖြစ်ပါက ပြန်ဖွင့်သုံး၍ မရတော့ပါ။
+        <!-- Right Controls: Currency Switcher + Web3 Telemetry Status Pill -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Currency Toggle Pill -->
+          <div class="flex items-center bg-white/5 border border-white/15 rounded-full p-0.5 text-xs" role="group" aria-label="Currency Toggle">
+            <button id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-full font-display font-semibold bg-white text-black transition">USD</button>
+            <button id="btn-mmk" onclick="setCurrency('MMK')" class="px-2.5 py-1 rounded-full font-display font-semibold text-slate-300 hover:text-white transition">MMK</button>
+          </div>
+
+          <!-- Companion Portal Badge -->
+          <a href="#billing-portal"
+             class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 text-xs font-medium text-sky-300 transition">
+            <span class="relative flex h-2 w-2 telemetry-pulse">
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span>Billing Portal</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:text-white" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
         </div>
+      </div>
     </div>
 
-    <!-- Interactive Helper Tool -->
-    <div class="checker-tool">
-        <h3>နံပါတ်ပုံစံ မှန်/မမှန် အမြန်စစ်ဆေးရန် (Format Helper)</h3>
-        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 12px;">ဝက်ဘ်ဆိုက်တွင် မထည့်မီ သင့်စက်နံပါတ် ပုံစံမှန်ကန်မှု ရှိ/မရှိ အောက်တွင် ရိုက်ထည့်စစ်ဆေးပါ-</p>
-        <div class="input-group">
-            <input type="text" id="deviceInput" placeholder="ဥပမာ - KIT00000000 သို့မဟုတ် ut01000000...">
-            <button onclick="checkFormat()">ပုံစံစစ်ဆေးမည်</button>
-        </div>
-        <div id="formatResult"></div>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-black/95 px-4 pt-3 pb-4 space-y-2">
+      <a href="#billing-portal" onclick="toggleMobileMenu()" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25">
+        <span>0. Billing Portal &amp; Account Guide</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-sky-400/20">Menu</span>
+      </a>
+      <a href="#transfer-guide" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">1. Transfer &amp; Reset လမ်းညွှန်</a>
+      <a href="#service-plans" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">2. Service Plans &amp; လစဉ်ကြေးများ</a>
+      <a href="#hardware-models" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">3. Model အလိုက် စက်ဈေး &amp; Used Price</a>
+      <a href="#billing-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">4. Billing &amp; ကုန်ကျစရိတ် တွက်ချက်စက်</a>
+      <button type="button" onclick="toggleMobileMenu(); toggleSupportChat(true);" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25">
+        <span class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Live Support Chat &amp; Social (Telegram / Viber / WA)</span>
+        </span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-400/20">LIVE</span>
+      </button>
+      <a href="https://starlinkbillingmm.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-400/25">
+        <span>starlinkbillingmm.vercel.app တိုက်ရိုက်ဖွင့်ရန်</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (STARLINK AEROSPACE DARK THEME) -->
+  <section id="top" class="relative orbital-horizon border-b border-white/10 pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <!-- Decorative Orbital Arc SVG -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 overflow-hidden flex justify-center opacity-35">
+      <svg class="w-[1100px] max-w-none h-64" viewBox="0 0 1100 260" fill="none">
+        <path d="M-50 250 C 260 20, 840 20, 1150 250" stroke="url(#orbitGrad)" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <defs>
+          <linearGradient id="orbitGrad" x1="0" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
     </div>
 
-    <footer>
-        &copy; 2026 <strong>Relaxforyou</strong> | Starlink အချက်အလက် လမ်းညွှန်စာမျက်နှာ
-    </footer>
-</div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Web3 / Satellite Telemetry Pill -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-xs text-slate-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span class="font-display tracking-wider uppercase text-[11px] text-sky-300">LEO Satellite Billing &amp; Device Transfer Hub</span>
+        <span class="text-white/25">|</span>
+        <span class="text-slate-400">Myanmar User Guide</span>
+      </div>
 
-<script>
-    function checkFormat() {
-        const input = document.getElementById('deviceInput').value.trim();
-        const resultDiv = document.getElementById('formatResult');
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.18]">
+        STARLINK TRANSFER,<br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-sky-400">
+          BILLING PLANS &amp; MODEL PRICING
+        </span>
+      </h1>
 
-        if (!input) {
-            resultDiv.innerHTML = '<span style="color: #f87171;">ကျေးဇူးပြု၍ စက်နံပါတ် အရင်ရိုက်ထည့်ပါ။</span>';
-            return;
-        }
+      <p class="mt-5 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-burmese">
+        Starlink စက်တစ်လုံးကို <strong class="text-white">Transfer</strong> ပြုလုပ်ရာတွင် အကောင့်အသစ်၌ အသစ်တိုင်းပြန်လည်အသုံးပြုနိုင်ရန် လိုအပ်သည့် <strong class="text-sky-300">Factory Reset</strong> အဆင့်များ၊ လစဉ် <strong class="text-white">Service Plan</strong> ဈေးနှုန်းများနှင့် <strong class="text-white">Model အလိုက် စက်အသစ် / တစ်ပတ်ရစ် (Used Price)</strong> အချက်အလက်များကို တစ်နေရာတည်းတွင် စုစည်းဖော်ပြထားပါသည်။
+      </p>
 
-        if (input.toLowerCase().startsWith('ut')) {
-            const cleaned = input.substring(2);
-            resultDiv.innerHTML = `<span style="color: #fcd34d;">⚠️ Terminal ID ဖြစ်နေပါသည်။ ရှေ့မှ 'ut' ကိုဖြုတ်ပြီး <strong>${cleaned}</strong> ကိုသာ Starlink ဝက်ဘ်ဆိုက်တွင် ရိုက်ထည့်ပါ။</span>`;
-        } else if (input.toUpperCase().startsWith('KIT')) {
-            resultDiv.innerHTML = `<span style="color: #6ee7b7;">✅ KIT နံပါတ် ပုံစံမှန်ကန်ပါသည်။ <strong>${input.toUpperCase()}</strong> အတိုင်း တိုက်ရိုက်ရိုက်ထည့် စစ်ဆေးနိုင်ပါသည်။</span>`;
+      <!-- CTA Action Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#billing-portal" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white text-black font-semibold text-sm tracking-wide hover:bg-slate-200 transition shadow-lg shadow-white/10">
+          Billing Portal ကြည့်ရန်
+        </a>
+        <a href="#transfer-guide" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-sky-400/40 bg-sky-500/10 text-sky-200 font-semibold text-sm tracking-wide hover:bg-sky-500/20 transition">
+          Transfer &amp; Reset လမ်းညွှန်
+        </a>
+        <a href="#hardware-models" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-white/25 bg-white/[0.04] text-white font-semibold text-sm tracking-wide hover:bg-white/10 transition">
+          Model &amp; Used Price များ
+        </a>
+        <button type="button" onclick="toggleSupportChat(true)" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-200 font-semibold text-sm tracking-wide hover:bg-emerald-500/20 transition inline-flex items-center justify-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Live Support Chat</span>
+        </button>
+      </div>
+
+      <!-- Quick Telemetry Metrics Row -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+        <div class="sl-card rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-display">Transfer Status</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-white">Unlink + Reset</div>
+          <div class="mt-0.5 text-xs text-sky-400">2-Step Verification</div>
+        </div>
+        <div class="sl-card rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-display">Monthly Plans</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-white" data-usd="55" data-prefix="From $" data-suffix="/mo">From $55/mo</div>
+          <div class="mt-0.5 text-xs text-slate-400">Residential &amp; Roam</div>
+        </div>
+        <div class="sl-card rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-display">Used Kit Range</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-white" data-usd="110" data-prefix="From $" data-suffix="">From $110</div>
+          <div class="mt-0.5 text-xs text-emerald-400">Transfer-Ready Kits</div>
+        </div>
+        <div class="sl-card rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-display">Pause / Standby</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-white" data-usd="10" data-prefix="$" data-suffix="/mo">$10/mo</div>
+          <div class="mt-0.5 text-xs text-slate-400">Keep Account Active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 0: BILLING PORTAL & ACCOUNT DASHBOARD GUIDE -->
+  <section id="billing-portal" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-display uppercase tracking-[0.2em] text-sky-400">00 // BILLING PORTAL &amp; ACCOUNT MANAGEMENT</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white font-burmese">
+            Starlink Billing Portal နှင့် လစဉ်ငွေပေးချေမှု စနစ်လမ်းညွှန်
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-400 max-w-2xl">
+            <code class="text-sky-300">starlinkbillingmm.vercel.app</code> နှင့် Official Starlink Account Billing Portal အတွင်း ငွေပေးချေမှု၊ UTC Billing Cycle နှင့် Transfer မလုပ်မီ Balance ရှင်းလင်းပုံများကို စုစည်းဖော်ပြထားပါသည်။
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://starlinkbillingmm.vercel.app/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 text-black font-semibold text-xs sm:text-sm hover:bg-sky-400 transition shadow-lg shadow-sky-500/20">
+            <span>Starlink Billing MM Portal ဖွင့်ရန်</span>
+            <span>↗</span>
+          </a>
+          <a href="https://www.starlink.com/account/billing" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 bg-white/[0.04] hover:bg-white/10 text-white font-semibold text-xs sm:text-sm transition">
+            <span>Official Starlink Billing</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Billing Dashboard Preview + Companion Portal Embed/Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+
+        <!-- Left 7 Cols: Interactive Starlink Account Billing Simulator -->
+        <div class="lg:col-span-7 sl-card rounded-2xl p-6 border border-white/15 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-display font-bold text-sm tracking-wider uppercase text-white">BILLING PORTAL PREVIEW</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">SL-5584805-80195-83</span>
+              </div>
+              <span id="portal-transfer-pill" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                ✓ Balance $0.00 (Transfer Eligible)
+              </span>
+            </div>
+
+            <!-- Simulated Account Balance & Cycle Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <div class="rounded-xl bg-black/70 border border-white/10 p-3.5">
+                <div class="text-[11px] text-slate-400">Amount Due (လက်ကျန်အကြွေး)</div>
+                <div id="portal-due-amount" class="mt-1 font-display text-xl font-bold text-emerald-400">$0.00</div>
+                <div id="portal-due-status" class="mt-0.5 text-[11px] text-slate-400">Auto-Pay Enabled</div>
+              </div>
+
+              <div class="rounded-xl bg-black/70 border border-white/10 p-3.5">
+                <div class="text-[11px] text-slate-400">Next Invoice (နောက်လကျသင့်ငွေ)</div>
+                <div id="portal-next-invoice" class="mt-1 font-display text-xl font-bold text-white">$85.00</div>
+                <div class="mt-0.5 text-[11px] text-sky-300">Residential 200 Mbps</div>
+              </div>
+
+              <div class="rounded-xl bg-black/70 border border-white/10 p-3.5">
+                <div class="text-[11px] text-slate-400">Billing Cycle (UTC Time)</div>
+                <div class="mt-1 font-display text-sm font-bold text-white">1st – 30th (00:00 UTC)</div>
+                <div class="mt-0.5 text-[11px] text-amber-300">MMT: နံနက် 06:30 နာရီ</div>
+              </div>
+            </div>
+
+            <!-- Interactive Portal Controls Simulation -->
+            <div class="space-y-3 rounded-xl bg-white/[0.02] border border-white/10 p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white">Overage Data (Opt-In အပိုဒေတာခွင့်ပြုချက်)</div>
+                  <div class="text-[11px] text-slate-400">သတ်မှတ် GB ကုန်ပါက အပိုငွေဖြင့် High-Speed ဆက်သုံးမည် (ဥပမာ- ₱412.50 / $2.00 per GB)</div>
+                </div>
+                <button type="button" id="toggle-overage-btn" onclick="toggleOveragePreview()"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-white/5 text-slate-300 hover:text-white transition shrink-0">
+                  OFF (Safe)
+                </button>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white">Balance Status စမ်းသပ်ကြည့်ရန်</div>
+                  <div class="text-[11px] text-slate-400">အကြွေးကျန်နေချိန်တွင် Transfer ခလုတ် ပိတ်ထားပုံကို စစ်ဆေးပါ</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="setPortalBalanceState('paid')" id="btn-bal-paid"
+                          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-black transition">
+                    Paid ($0)
+                  </button>
+                  <button type="button" onclick="setPortalBalanceState('unpaid')" id="btn-bal-unpaid"
+                          class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-white/5 text-slate-300 hover:text-white transition">
+                    Unpaid ($85)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="portal-transfer-warning" class="mt-4 rounded-xl bg-emerald-950/25 border border-emerald-400/25 px-4 py-2.5 text-xs text-emerald-300 flex items-center justify-between gap-2">
+            <span>✓ လက်ကျန်ငွေရှင်းပြီးဖြစ်၍ Device အောက်ရှိ <strong>Transfer</strong> ခလုတ်ကို နှိပ်နိုင်ပါပြီ။</span>
+            <a href="#transfer-guide" class="underline font-semibold shrink-0">Transfer ကြည့်ရန် ↓</a>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Companion Web Portal Card (starlinkbillingmm.vercel.app) -->
+        <div class="lg:col-span-5 sl-card rounded-2xl p-6 border border-sky-400/30 bg-gradient-to-b from-sky-950/20 to-black/90 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 font-display text-[10px] tracking-widest uppercase">
+                COMPANION WEB PORTAL
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online
+              </span>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-white">
+              Starlink Billing MM Portal
+            </h3>
+            <p class="mt-1 text-xs font-mono text-sky-300 break-all">
+              https://starlinkbillingmm.vercel.app/
+            </p>
+
+            <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              မြန်မာပြည်တွင်း Starlink အသုံးပြုသူများအတွက် လစဉ်ကြေးပေးသွင်းမှု၊ Plan ပြောင်းလဲခြင်း၊ Account Billing ဝန်ဆောင်မှုနှင့် စက်ပိုင်းဆိုင်ရာ အချက်အလက်များကို အလွယ်တကူ ကြည့်ရှုနိုင်သော Portal ဖြစ်ပါသည်။
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400">▹</span>
+                <span>ပြည်တွင်းငွေပေးချေမှု (MMK / USDT / International Card) ချိတ်ဆက်မှုလမ်းညွှန်</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400">▹</span>
+                <span>Region အလိုက် သက်သာသော Plan များနှင့် Monthly Renewal ဝန်ဆောင်မှု</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sky-400">▹</span>
+                <span>Account Transfer နှင့် Hardware Reset အကူအညီများ</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+            <a href="https://starlinkbillingmm.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-black font-semibold text-xs hover:bg-slate-200 transition">
+              Portal ဝင်ရောက်ကြည့်ရှုမည် ↗
+            </a>
+            <button type="button" onclick="copyPortalUrl()" id="copy-portal-btn"
+                    class="py-2.5 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition">
+              Link ကူးယူမည်
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4 Key Starlink Billing Rules in Burmese -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="sl-card rounded-2xl p-5">
+          <div class="text-xs font-display font-bold text-sky-400 mb-2">01 // BILLING START &amp; UTC</div>
+          <h4 class="text-sm sm:text-base font-bold text-white mb-1.5">လစဉ်ကြေး စတင်တွက်ချက်ပုံ</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            စက်အသစ်ကို စတင် Activate လုပ်သည့်နေ့ (သို့မဟုတ် စက်ပို့ဆောင်ပြီး ၇ ရက်မြောက်နေ့) မှစ၍ လစဉ် Billing Cycle စတင်ပါသည်။ စာရင်းပိတ်ချိန်ကို <strong>UTC Time</strong> (မြန်မာစံတော်ချိန် နံနက် ၆:၃၀) ဖြင့် တွက်ချက်ပါသည်။
+          </p>
+        </div>
+
+        <div class="sl-card rounded-2xl p-5">
+          <div class="text-xs font-display font-bold text-sky-400 mb-2">02 // UPGRADE &amp; DOWNGRADE</div>
+          <h4 class="text-sm sm:text-base font-bold text-white mb-1.5">Plan အတိုး/အလျှော့ ပြုလုပ်ခြင်း</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            လက်ရှိ Plan ထက် ဈေးပိုကြီးသော Plan သို့ <strong>Upgrade</strong> လုပ်ပါက ချက်ချင်းပြောင်းလဲပြီး ကျန်ရက်အတွက် ခြားနားငွေ (Prorated Cost) ကိုသာ ဖြတ်ပါသည်။ <strong>Downgrade</strong> လုပ်ပါက နောက်လ Billing Cycle အသစ်မှ စတင်သက်ရောက်ပါမည်။
+          </p>
+        </div>
+
+        <div class="sl-card rounded-2xl p-5">
+          <div class="text-xs font-display font-bold text-sky-400 mb-2">03 // STANDBY / PAUSE</div>
+          <h4 class="text-sm sm:text-base font-bold text-white mb-1.5">အသုံးမပြုဘဲ ခေတ္တရပ်နားခြင်း</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            လစဉ်ကြေး အပြည့်မပေးလိုဘဲ စက်ကို ခေတ္တသိမ်းထားလိုပါက Billing Cycle မကုန်မီ Cancel / <strong>Standby Mode ($10/mo)</strong> သို့ ပြောင်းထားနိုင်ပါသည်။ သို့မှသာ နောက်လအတွက် Auto-Pay မဖြတ်တောက်မည်ဖြစ်သည်။
+          </p>
+        </div>
+
+        <div class="sl-card rounded-2xl p-5">
+          <div class="text-xs font-display font-bold text-amber-400 mb-2">04 // PRE-TRANSFER RULE</div>
+          <h4 class="text-sm sm:text-base font-bold text-white mb-1.5">Transfer မလုပ်မီ ငွေရှင်းခြင်း</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Billing Portal ထဲတွင် <strong>Amount Due ($0.00)</strong> ဖြစ်နေမှသာ စက်ကို Transfer လုပ်ခွင့်ရပါမည်။ အကြွေးကျန်နေပါက Transfer ခလုတ် မှိန်နေမည်ဖြစ်ပြီး အကောင့်အသစ်သို့ လွှဲပြောင်း၍ မရနိုင်ပါ။
+          </p>
+        </div>
+      </div>
+
+      <!-- Direct Support & Social Channels Banner inside Billing Portal -->
+      <div class="mt-8 sl-card rounded-2xl p-5 sm:p-6 border border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-white">Direct Live Support &amp; Social Chat Channels</h3>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-display text-[10px] font-bold">24/7 ONLINE</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-300">
+              Billing ပေးသွင်းရန်၊ Transfer အခက်အခဲနှင့် စက်ဈေးနှုန်းများ မေးမြန်းရန် <strong>Live Bot Chat</strong> (သို့မဟုတ်) <strong>Telegram / WhatsApp / Viber</strong> တို့မှ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <button type="button" onclick="toggleSupportChat(true)" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-slate-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span>Live Bot Chat</span>
+          </button>
+          <a href="#" onclick="openSocialDirect('telegram', event)" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#229ED9]/15 border border-[#229ED9]/40 text-[#38BDF8] hover:bg-[#229ED9]/25 text-xs font-semibold transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>Telegram</span>
+          </a>
+          <a href="#" onclick="openSocialDirect('whatsapp', event)" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#4ADE80] hover:bg-[#25D366]/25 text-xs font-semibold transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="#" onclick="openSocialDirect('viber', event)" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#7360F2]/15 border border-[#7360F2]/40 text-[#A78BFA] hover:bg-[#7360F2]/25 text-xs font-semibold transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.678.633 9.778c-.066 3.1-.157 8.912 5.432 10.489h.005l-.005 2.404s-.037.975.605 1.173c.777.242 1.234-.5 1.977-1.302.408-.44.971-1.087 1.397-1.582 3.854.324 6.817-.417 7.157-.527.78-.252 5.195-.817 5.915-6.673.742-6.038-.362-9.85-2.345-11.559-.599-.551-2.996-2.299-8.338-2.323 0 0-.392-.024-1.035-.016zm.065 1.699c.549-.004.883.016.883.016 4.544.018 6.718 1.384 7.224 1.849 1.685 1.452 2.556 4.918 1.93 10.025-.61 4.953-4.234 5.263-4.895 5.475-.285.092-2.893.74-6.178.526 0 0-2.448 2.952-3.214 3.72-.124.124-.267.171-.363.149-.136-.034-.174-.195-.171-.432.004-.353.021-4.384.021-4.384-4.749-1.318-4.469-6.283-4.414-8.905.054-2.623.549-4.777 2.009-6.228 1.969-1.805 5.498-1.792 7.128-1.811zm.195 2.662c-.433 0-.433.666 0 .666 2.385.018 4.308 1.968 4.324 4.383 0 .434.664.434.664 0-.018-2.78-2.238-5.028-4.988-5.049zm-3.29.669c-.344.018-.682.164-.956.433-.523.516-.994 1.242-1.084 1.999-.127 1.07.269 2.357 1.158 3.914 1.339 2.345 3.314 4.19 5.565 5.2 1.258.564 2.288.786 3.133.679.754-.095 1.483-.567 1.999-1.091.434-.441.529-1.031.247-1.539-.403-.727-1.374-1.464-2.161-1.95-.491-.303-1.089-.215-1.465.217l-.528.607c-.248.285-.655.367-.994.2-1.425-.705-2.583-1.864-3.289-3.288-.167-.338-.085-.745.2-.993l.607-.528c.432-.376.52-.974.217-1.465-.486-.787-1.223-1.758-1.95-2.161-.217-.12-.463-.179-.706-.166zm3.743.778c-.433-.025-.474.639-.041.665 1.564.093 2.813 1.348 2.899 2.912.025.433.69.396.665-.038-.104-1.915-1.63-3.449-3.523-3.539zm.455 1.429c-.431-.042-.496.621-.065.663.776.076 1.391.696 1.462 1.472.039.431.703.371.663-.061-.096-1.069-.942-1.923-2.06-2.074z"/></svg>
+            <span>Viber</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 1: TRANSFER & RESET GUIDE (ယခုရှင်းပြချက်) -->
+  <section id="transfer-guide" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-display uppercase tracking-[0.2em] text-sky-400">01 // DEVICE TRANSFER &amp; RESET PROTOCOL</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white font-burmese">
+            Transfer လုပ်ပါက စက်မှာ အသစ်တိုင်းဖြစ်ပြီလား?
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-200 text-xs sm:text-sm">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+          </svg>
+          <span><strong>မဖြစ်သေးပါဘူး!</strong> Transfer နှိပ်ရုံနဲ့ ချက်ချင်း Factory Reset မဖြစ်သေးပါ။</span>
+        </div>
+      </div>
+
+      <!-- Direct Answer Banner Card -->
+      <div class="sl-card rounded-2xl p-6 sm:p-8 mb-8 border-l-4 border-l-sky-400">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <h3 class="text-lg sm:text-xl font-bold text-white">
+              Starlink Account ထဲမှ <code class="px-2 py-0.5 rounded bg-white/10 text-sky-300 font-mono text-sm">Transfer</code> ခလုတ်နှိပ်ပြီးနောက် တကယ်ဖြစ်ပျက်သည့်အရာ
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Account Dashboard ထဲက <strong>Transfer</strong> ကို နှိပ်လိုက်ခြင်းဟာ လက်ရှိ <strong>Service Line</strong> (ဥပမာ- <code class="text-xs bg-white/10 px-1.5 py-0.5 rounded text-slate-200">SL-5584805-80195-83</code>) နဲ့ စက် (<code class="text-xs bg-white/10 px-1.5 py-0.5 rounded text-slate-200">KIT Number</code>) တို့ရဲ့ ပိုင်ဆိုင်မှုဆက်စပ်ချက်ကို ဖြုတ်ချလိုက်တာသာ ဖြစ်ပါတယ်။ စက်ကို <strong>"အသစ်တိုင်း" (အကောင့်အသစ်မှာ ပြန်သုံးလို့ရတဲ့အခြေအနေ)</strong> ဖြစ်ဖို့အတွက် အောက်ပါအဆင့် (၄) ဆင့်ကို ဆက်လက်လုပ်ဆောင်ရပါမယ်။
+            </p>
+          </div>
+
+          <!-- Sample Telemetry Card inspired by user's screenshot -->
+          <div class="lg:col-span-4 rounded-xl bg-black/70 border border-white/15 p-4 font-mono text-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="text-slate-400">DEVICE TELEMETRY EXAMPLE</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px]">READY TO UNLINK</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Serial Number:</span>
+              <span class="text-white">4PBA02855186</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Kit Number:</span>
+              <span class="text-sky-300">KIT402912268T6C</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Wi-Fi SSID:</span>
+              <span class="text-slate-200">WIFI 1226E4E</span>
+            </div>
+            <div class="pt-1 text-[11px] text-amber-300/90">
+              * Transfer ပြီးပါက Serial / Kit Number ကို သေချာသိမ်းထားပါ။
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Process Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <!-- Step 1 -->
+        <div class="sl-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 font-display font-bold text-xs">STEP 01</span>
+              <span class="text-xs text-slate-400">Account Unlink</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">အကောင့်နှင့် ဆက်စပ်မှုဖြုတ်ခြင်း</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              လက်ရှိ Service Line ကို Cancel လုပ်ပြီး Device အောက်ရှိ <strong>Transfer</strong> ကိုနှိပ်ပါ။ ထိုအခါ စက်သည် အခြားအကောင့်အသစ်တစ်ခုတွင် ပြန်လည် Activate လုပ်ခွင့် ပွင့်သွားပါမည်။
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400">
+            Status: Ownership Released
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="sl-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 font-display font-bold text-xs">STEP 02</span>
+              <span class="text-xs text-slate-400">Hardware Reset</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Router Factory Reset ချခြင်း</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Transfer လုပ်ရုံနှင့် Wi-Fi နာမည် (SSID) နှင့် Password များ အလိုလိုမပျက်ပါ။ စက်အသစ်အတိုင်း ဖြစ်စေရန် Router ကို <strong>Factory Reset</strong> ချပြီး Wi-Fi အသစ်ပြန်ပေးရပါမည်။
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-sky-300">
+            Gen 3 / Mini: Reset Pinhole ကို 3-5 စက္ကန့်နှိပ်ပါ
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="sl-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 font-display font-bold text-xs">STEP 03</span>
+              <span class="text-xs text-slate-400">ID Backup</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Serial &amp; Kit Number မှတ်သားခြင်း</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              အကောင့်အသစ်တွင် စက်ပြန်ထည့်ရန် <strong>Kit Number</strong> (ဥပမာ- KIT4029...) သို့မဟုတ် <strong>Serial Number</strong> ကို မဖြစ်မနေ သိမ်းဆည်းထားရပါမည်။
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400">
+            Dish တိုင်အောက်ခြေ (သို့) ဘူးခွံတွင်လည်း ပါရှိသည်
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="sl-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 font-display font-bold text-xs">STEP 04</span>
+              <span class="text-xs text-slate-400">Region &amp; Billing</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2">Region Lock &amp; Balance စစ်ဆေးခြင်း</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              လက်ကျန် Billing အကြွေးကျန်နေလျှင်လည်းကောင်း၊ Reseller/Region Lock ဖြစ်နေလျှင်လည်းကောင်း အကောင့်အသစ်၌ ချက်ချင်း Activate လုပ်မရဘဲ ဖြစ်တတ်ပါသည်။
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-amber-300">
+            * အသစ်ဝယ်ပြီး 90-120 ရက်အတွင်း Transfer ကန့်သတ်ချက်ရှိနိုင်သည်
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Transfer & Reset Checklist + Router Reset Guide Tabs -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Checklist -->
+        <div class="lg:col-span-7 sl-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">Interactive Transfer Readiness Checklist</h3>
+              <p class="text-xs text-slate-400">စက်လွှဲပြောင်းခြင်း / အကောင့်အသစ်ပြောင်းခြင်း မပြုလုပ်မီ အမှန်ခြစ်ပြီး စစ်ဆေးပါ</p>
+            </div>
+            <span id="checklist-progress" class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-display text-xs font-bold">
+              0 / 5 Completed
+            </span>
+          </div>
+
+          <div class="space-y-2.5" id="checklist-items">
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/25 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded accent-sky-400" />
+              <span class="text-xs sm:text-sm text-slate-200">လက်ရှိ Starlink Account တွင် လစဉ်ကြေး (Outstanding Balance) အကြွေးကျန်မရှိကြောင်း စစ်ဆေးပြီးပါပြီ။</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/25 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded accent-sky-400" />
+              <span class="text-xs sm:text-sm text-slate-200">Service Line ကို Cancel လုပ်ပြီး Device Section ရှိ <strong>Transfer</strong> ခလုတ်ကို နှိပ်၍ Confirm လုပ်ပြီးပါပြီ။</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/25 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded accent-sky-400" />
+              <span class="text-xs sm:text-sm text-slate-200"><strong>Serial Number</strong> နှင့် <strong>Kit Number</strong> (ဥပမာ- KIT4029...) တို့ကို ဓာတ်ပုံရိုက်/ကူးယူ သိမ်းဆည်းပြီးပါပြီ။</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/25 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded accent-sky-400" />
+              <span class="text-xs sm:text-sm text-slate-200">Router ကို <strong>Factory Reset</strong> ချပြီး မူလ Factory Wi-Fi (<code class="text-sky-300">STARLINK</code>) ပြန်ပေါ်လာအောင် လုပ်ဆောင်ပြီးပါပြီ။</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/25 cursor-pointer transition">
+              <input type="checkbox" onchange="updateChecklist()" class="mt-1 w-4 h-4 rounded accent-sky-400" />
+              <span class="text-xs sm:text-sm text-slate-200"><code class="text-sky-300">starlink.com/activate</code> တွင် အကောင့်အသစ်ဖြင့် Kit Number ရိုက်ထည့်ကာ Plan အသစ် ချိတ်ဆက်ရန် အသင့်ဖြစ်ပါပြီ။</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Hardware Model Factory Reset Instructions -->
+        <div class="lg:col-span-5 sl-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-1">Model အလိုက် Factory Reset ချနည်း</h3>
+            <p class="text-xs text-slate-400 mb-4">စက်ကို အသစ်တိုင်း Wi-Fi ပြန်ချိန်ရန် Model ရွေးချယ်ကြည့်ပါ</p>
+
+            <!-- Reset Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 bg-black/60 p-1 rounded-xl border border-white/10 mb-4">
+              <button onclick="showResetTab('gen3')" id="reset-tab-gen3" class="py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-black transition">Gen 3 Router</button>
+              <button onclick="showResetTab('mini')" id="reset-tab-mini" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Starlink Mini</button>
+              <button onclick="showResetTab('gen2')" id="reset-tab-gen2" class="py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Gen 2 Actuated</button>
+            </div>
+
+            <!-- Reset Tab Content -->
+            <div id="reset-content" class="rounded-xl bg-white/[0.03] border border-white/10 p-4 text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>Default Wi-Fi Name:</span>
+            <code class="px-2 py-0.5 rounded bg-white/10 text-white">STARLINK (No Password)</code>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: SERVICE PLANS & BILLING MENU (MENU PRICE PLANS) -->
+  <section id="service-plans" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+        <div>
+          <span class="text-xs font-display uppercase tracking-[0.2em] text-sky-400">02 // SERVICE PLANS &amp; BILLING RATES</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white font-burmese">
+            Starlink Service Plan များနှင့် လစဉ်ကြေး (Menu Price Plans)
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-400 max-w-2xl">
+            အကောင့်အသစ်တွင် ပြန်လည် Activate ပြုလုပ်သည့်အခါ မိမိအသုံးပြုမည့် နေရာအထိုင် (Fixed) သို့မဟုတ် ခရီးသွား (Roam) အပေါ်မူတည်၍ အောက်ပါ Plan များကို ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-1.5 bg-white/[0.03] border border-white/10 p-1.5 rounded-2xl">
+          <button onclick="filterPlans('all')" data-plan-filter="all" class="plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-black transition">All Plans</button>
+          <button onclick="filterPlans('residential')" data-plan-filter="residential" class="plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">Residential (အိမ်သုံး)</button>
+          <button onclick="filterPlans('roam')" data-plan-filter="roam" class="plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">Roam (ခရီးဆောင်)</button>
+          <button onclick="filterPlans('priority')" data-plan-filter="priority" class="plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition">Priority (လုပ်ငန်းသုံး)</button>
+        </div>
+      </div>
+
+      <!-- Plans Grid -->
+      <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS so currency toggles update instantly -->
+      </div>
+
+      <!-- Overage & Billing Cycle Note -->
+      <div class="mt-8 sl-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-sky-500/15 text-sky-300 shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Billing &amp; Overage Data မှတ်ချက်:</strong> Priority နှင့် Roam Data Cap Plan များတွင် သတ်မှတ် High-Speed GB ကုန်ဆုံးပါက Overage Data အတွက် Opt-in ဖွင့်ထားလျှင် တစ် GB လျှင် <strong>$1.50 – $2.00 USD</strong> (သို့မဟုတ် သက်ဆိုင်ရာ Region ငွေကြေးနှုန်းထား ဥပမာ- ₱412.50/GB) ဖြင့် ကောက်ခံပါသည်။ Opt-in မဖွင့်ထားပါက အပိုငွေမကုန်ဘဲ Speed လျှော့ချ၍ ဆက်သုံးနိုင်ပါသည်။
+          </div>
+        </div>
+        <a href="https://starlinkbillingmm.vercel.app/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition">
+          Billing Detail ကြည့်ရန် ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: HARDWARE MODELS & USED PRICES (MODEL အလိုက် စက်ဈေးနှင့် တစ်ပတ်ရစ်ဈေး) -->
+  <section id="hardware-models" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10">
+        <span class="text-xs font-display uppercase tracking-[0.2em] text-sky-400">03 // HARDWARE MODELS &amp; SECONDARY MARKET</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white font-burmese">
+          Model အလိုက် စက်အသစ်ဈေးနှင့် တစ်ပတ်ရစ် (Used Price) များ
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400 max-w-3xl">
+          Starlink Hardware Model တစ်ခုချင်းစီ၏ စွမ်းဆောင်ရည်၊ စက်အသစ် (Retail) ဈေးနှုန်းနှင့် <strong>Transfer လုပ်ပြီးသား (Transfer-Ready) တစ်ပတ်ရစ် Used စက်ဈေးနှုန်း</strong> ခန့်မှန်းခြေများကို နှိုင်းယှဉ်ဖော်ပြထားပါသည်။
+        </p>
+      </div>
+
+      <!-- Hardware Model Cards Grid -->
+      <div id="models-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <!-- Populated dynamically via JS with custom crisp SVG dish illustrations -->
+      </div>
+
+      <!-- Used Hardware Buying Golden Rule Alert -->
+      <div class="sl-card rounded-2xl p-6 border border-emerald-400/30 bg-emerald-950/10">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+              </svg>
+              <span>တစ်ပတ်ရစ် (Used Starlink) စက်ဝယ်ယူရာတွင် မဖြစ်မနေစစ်ဆေးရမည့် အချက်</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Used စက်တစ်လုံး ဝယ်ယူသည့်အခါ ရောင်းချသူဘက်မှ ၎င်းတို့၏ Starlink Account ထဲတွင် <strong>Transfer</strong> နှိပ်ပြီးကြောင်းနှင့် <code class="text-sky-300">starlink.com/activate</code> တွင် မိမိ၏ Kit Number ကို ရိုက်ထည့်စစ်ဆေးသည့်အခါ <em>"Device already assigned to another account"</em> ဟု <strong>မပေါ်ဘဲ</strong> Plan ရွေးချယ်၍ရသည့် အဆင့်သို့ ရောက်မှသာ ငွေပေးချေဝယ်ယူသင့်ပါသည်။
+            </p>
+          </div>
+          <button onclick="selectModelForCalc('mini', 'used')" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-semibold text-xs hover:bg-emerald-400 transition">
+            Used ဈေးဖြင့် တွက်ချက်ကြည့်ရန် →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE BILLING & COST ESTIMATOR -->
+  <section id="billing-calculator" class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-10">
+        <span class="text-xs font-display uppercase tracking-[0.2em] text-sky-400">04 // INTERACTIVE COST &amp; BILLING ESTIMATOR</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white font-burmese">
+          စက်တန်ဖိုးနှင့် လစဉ် Billing ကုန်ကျစရိတ် တွက်ချက်စက်
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-400">
+          မိမိဝယ်ယူမည့် Model (အသစ် သို့မဟုတ် Used) နှင့် လစဉ် Plan ကို ရွေးချယ်၍ စုစုပေါင်း ကုန်ကျစရိတ်ကို ခန့်မှန်းတွက်ချက်ပါ။
+        </p>
+      </div>
+
+      <div class="sl-card rounded-3xl p-6 sm:p-8 border border-white/15">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Controls Left -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Select Model -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Hardware Model ရွေးချယ်ပါ</label>
+              <select id="calc-model" onchange="calculateTotal()" class="w-full rounded-xl bg-black/80 border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+                <option value="mini">Starlink Mini (Integrated Wi-Fi Router)</option>
+                <option value="gen3" selected>Starlink Standard (Gen 3 / V4 Kickstand)</option>
+                <option value="gen2">Starlink Standard Actuated (Gen 2 Motorized)</option>
+                <option value="hp">Starlink High Performance / Flat HP</option>
+              </select>
+            </div>
+
+            <!-- Condition: New vs Used -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">2. စက်အမျိုးအစား (New vs Used Transfer-Ready)</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="cond-new" onclick="setCondition('new')" class="py-3 px-4 rounded-xl border border-sky-400 bg-sky-500/15 text-white text-xs sm:text-sm font-semibold transition">
+                  Brand New (စက်အသစ်)
+                </button>
+                <button type="button" id="cond-used" onclick="setCondition('used')" class="py-3 px-4 rounded-xl border border-white/15 bg-white/[0.03] text-slate-300 text-xs sm:text-sm font-semibold hover:text-white transition">
+                  Used (Transfer-Ready)
+                </button>
+              </div>
+            </div>
+
+            <!-- Select Service Plan -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">3. လစဉ် Service Plan ရွေးချယ်ပါ</label>
+              <select id="calc-plan" onchange="calculateTotal()" class="w-full rounded-xl bg-black/80 border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+                <option value="55">Residential 100 Mbps ($55 / mo)</option>
+                <option value="85" selected>Residential 200 Mbps ($85 / mo)</option>
+                <option value="130">Residential Max - 400+ Mbps ($130 / mo)</option>
+                <option value="55">Roam 100GB ($55 / mo)</option>
+                <option value="80">Roam 300GB ($80 / mo)</option>
+                <option value="175">Roam Unlimited ($175 / mo)</option>
+                <option value="95">Local Priority 50GB ($95 / mo)</option>
+                <option value="10">Standby / Pause Mode ($10 / mo)</option>
+              </select>
+            </div>
+
+            <!-- Custom Exchange Rate -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="calc-rate" class="text-xs font-semibold uppercase tracking-wider text-slate-400">4. ငွေလဲနှုန်း (1 USD = MMK)</label>
+                <span class="text-[11px] text-sky-400">စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်</span>
+              </div>
+              <input type="number" id="calc-rate" value="4500" min="1000" step="50" oninput="calculateTotal()"
+                     class="w-full rounded-xl bg-black/80 border border-white/20 px-4 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <!-- Summary Output Right -->
+          <div class="lg:col-span-5 rounded-2xl bg-black/80 border border-white/15 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                <span class="text-xs font-display uppercase tracking-wider text-slate-400">ESTIMATED SUMMARY</span>
+                <span id="summary-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-semibold">NEW KIT</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">Hardware Cost (တစ်ကြိမ်သာ):</span>
+                  <span id="out-hw-usd" class="font-mono font-bold text-white">$299</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">First Month Plan (လစဉ်ကြေး):</span>
+                  <span id="out-plan-usd" class="font-mono font-bold text-white">$85</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">Account Transfer Fee:</span>
+                  <span class="font-mono text-emerald-400 font-semibold">$0 (Free)</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/15">
+                <div class="text-xs text-slate-400">စုစုပေါင်း ကနဦးကုန်ကျစရိတ် (USD)</div>
+                <div id="out-total-usd" class="mt-1 font-display text-3xl font-bold text-white">$384 USD</div>
+                <div id="out-total-mmk" class="mt-1 font-mono text-base font-semibold text-sky-400">≈ 1,728,000 MMK</div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">
+              * နိုင်ငံအလိုက် Shipping ခ၊ Import Tax နှင့် ပြည်တွင်းသယ်ယူပို့ဆောင်ခများ ပါဝင်ခြင်းမရှိသေးပါ။
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-black py-10 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold tracking-[0.2em] text-white">STARLINK <span class="text-sky-400">MM</span></span>
+        <span>•</span>
+        <span>Transfer, Reset &amp; Billing Reference Index</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="toggleSupportChat(true)" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">● Live Support</button>
+        <span>•</span>
+        <a href="#" onclick="openSocialDirect('telegram', event)" class="hover:text-sky-300 transition">Telegram</a>
+        <span>•</span>
+        <a href="#" onclick="openSocialDirect('whatsapp', event)" class="hover:text-emerald-300 transition">WhatsApp</a>
+        <span>•</span>
+        <a href="#" onclick="openSocialDirect('viber', event)" class="hover:text-purple-300 transition">Viber</a>
+        <span>•</span>
+        <a href="https://starlinkbillingmm.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">starlinkbillingmm.vercel.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING LIVE SUPPORT CHAT & DIRECT SOCIAL LAUNCHER (BOTTOM-RIGHT)     -->
+  <!-- ===================================================================== -->
+  <div id="live-support-root" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+
+    <!-- LIVE SUPPORT POPUP WINDOW -->
+    <div id="support-chat-window" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[390px] rounded-2xl border border-white/20 bg-[#070A10]/95 backdrop-blur-2xl shadow-2xl shadow-black/90 overflow-hidden flex flex-col transition-all duration-200">
+      
+      <!-- Chat Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-[#0C1424] to-slate-900 border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="relative w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 20L20 4" stroke-linecap="round"/>
+              <path d="M13 4H20V11" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 11C4 15.9706 8.02944 20 13 20" stroke-linecap="round"/>
+            </svg>
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#070A10]"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-bold text-xs sm:text-sm text-white tracking-wide">STARLINK MM LIVE</span>
+              <span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-display text-[9px] font-bold">BOT + AGENT</span>
+            </div>
+            <div class="text-[11px] text-emerald-400 flex items-center gap-1">
+              <span>● Online</span>
+              <span class="text-slate-500">|</span>
+              <span class="text-slate-400">Instant Reply</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Actions: Configure Handles, Clear Chat, Close -->
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="toggleSocialSettings()" title="Social Contact Settings" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+          <button type="button" onclick="resetSupportChat()" title="Clear Chat" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+          <button type="button" onclick="toggleSupportChat(false)" title="Minimize" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Social Handoff Bar inside Chat Popup -->
+      <div class="bg-black/80 border-b border-white/10 px-3 py-2 flex items-center justify-between gap-1.5">
+        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-display shrink-0">Direct Chat:</span>
+        <div class="flex items-center gap-1.5">
+          <a href="#" onclick="openSocialDirect('telegram', event)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#229ED9]/20 border border-[#229ED9]/40 text-[#38BDF8] hover:bg-[#229ED9]/30 text-[11px] font-semibold transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>Telegram</span>
+          </a>
+          <a href="#" onclick="openSocialDirect('whatsapp', event)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#25D366]/20 border border-[#25D366]/40 text-[#4ADE80] hover:bg-[#25D366]/30 text-[11px] font-semibold transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="#" onclick="openSocialDirect('viber', event)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#7360F2]/20 border border-[#7360F2]/40 text-[#A78BFA] hover:bg-[#7360F2]/30 text-[11px] font-semibold transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.678.633 9.778c-.066 3.1-.157 8.912 5.432 10.489h.005l-.005 2.404s-.037.975.605 1.173c.777.242 1.234-.5 1.977-1.302.408-.44.971-1.087 1.397-1.582 3.854.324 6.817-.417 7.157-.527.78-.252 5.195-.817 5.915-6.673.742-6.038-.362-9.85-2.345-11.559-.599-.551-2.996-2.299-8.338-2.323 0 0-.392-.024-1.035-.016zm.065 1.699c.549-.004.883.016.883.016 4.544.018 6.718 1.384 7.224 1.849 1.685 1.452 2.556 4.918 1.93 10.025-.61 4.953-4.234 5.263-4.895 5.475-.285.092-2.893.74-6.178.526 0 0-2.448 2.952-3.214 3.72-.124.124-.267.171-.363.149-.136-.034-.174-.195-.171-.432.004-.353.021-4.384.021-4.384-4.749-1.318-4.469-6.283-4.414-8.905.054-2.623.549-4.777 2.009-6.228 1.969-1.805 5.498-1.792 7.128-1.811zm.195 2.662c-.433 0-.433.666 0 .666 2.385.018 4.308 1.968 4.324 4.383 0 .434.664.434.664 0-.018-2.78-2.238-5.028-4.988-5.049zm-3.29.669c-.344.018-.682.164-.956.433-.523.516-.994 1.242-1.084 1.999-.127 1.07.269 2.357 1.158 3.914 1.339 2.345 3.314 4.19 5.565 5.2 1.258.564 2.288.786 3.133.679.754-.095 1.483-.567 1.999-1.091.434-.441.529-1.031.247-1.539-.403-.727-1.374-1.464-2.161-1.95-.491-.303-1.089-.215-1.465.217l-.528.607c-.248.285-.655.367-.994.2-1.425-.705-2.583-1.864-3.289-3.288-.167-.338-.085-.745.2-.993l.607-.528c.432-.376.52-.974.217-1.465-.486-.787-1.223-1.758-1.95-2.161-.217-.12-.463-.179-.706-.166zm3.743.778c-.433-.025-.474.639-.041.665 1.564.093 2.813 1.348 2.899 2.912.025.433.69.396.665-.038-.104-1.915-1.63-3.449-3.523-3.539zm.455 1.429c-.431-.042-.496.621-.065.663.776.076 1.391.696 1.462 1.472.039.431.703.371.663-.061-.096-1.069-.942-1.923-2.06-2.074z"/></svg>
+            <span>Viber</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Optional Social Contact Settings Drawer (for site admin customization) -->
+      <div id="social-settings-drawer" class="hidden bg-slate-900/95 border-b border-sky-400/30 p-3.5 text-xs space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sky-300">Direct Social Contact Links ပြင်ဆင်ရန်</span>
+          <button type="button" onclick="toggleSocialSettings()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <div>
+            <label class="text-[10px] text-slate-400">Telegram Username (မပါဘဲ @ ရိုက်ပါ)</label>
+            <input type="text" id="cfg-telegram" placeholder="starlinkbillingmm" class="w-full mt-0.5 rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400">WhatsApp Phone (+959...)</label>
+              <input type="text" id="cfg-whatsapp" placeholder="959790000000" class="w-full mt-0.5 rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400">Viber Phone (+959...)</label>
+              <input type="text" id="cfg-viber" placeholder="+959790000000" class="w-full mt-0.5 rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="saveSocialSettings()" class="w-full py-1.5 rounded-lg bg-sky-500 text-black font-semibold text-xs hover:bg-sky-400 transition">
+          Save Contact Settings
+        </button>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="support-chat-messages" class="p-4 h-72 sm:h-80 overflow-y-auto space-y-3 text-xs sm:text-sm scroll-smooth">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Quick Reply Chips -->
+      <div class="px-3 py-2 border-t border-white/10 bg-black/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="sendQuickPrompt('Transfer လုပ်နည်း')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-[11px] text-slate-200 transition">
+          Transfer လုပ်နည်း
+        </button>
+        <button type="button" onclick="sendQuickPrompt('Factory Reset ချနည်း')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-[11px] text-slate-200 transition">
+          Factory Reset
+        </button>
+        <button type="button" onclick="sendQuickPrompt('Billing Portal & UTC အချိန်')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-[11px] text-slate-200 transition">
+          Billing &amp; UTC
+        </button>
+        <button type="button" onclick="sendQuickPrompt('Used စက်ဝယ်ရန် စစ်ဆေးချက်')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/40 text-[11px] text-slate-200 transition">
+          Used စက်ဝယ်ရန်
+        </button>
+        <button type="button" onclick="sendQuickPrompt('Telegram / WhatsApp / Viber ဆက်သွယ်ရန်')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-[11px] text-emerald-300 transition">
+          Admin ဆက်သွယ်ရန်
+        </button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <form onsubmit="handleChatSubmit(event)" class="p-2.5 border-t border-white/10 bg-[#05070B] flex items-center gap-2">
+        <input type="text" id="support-chat-input" placeholder="မေးလိုသည်များ ရိုက်ထည့်ပါ (ဥပမာ- Transfer, Plan, Used)..."
+               class="flex-1 rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+        <button type="submit" aria-label="Send Message" class="p-2.5 rounded-xl bg-white text-black hover:bg-sky-400 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- FLOATING ACTION BAR: SOCIAL QUICK ICONS + LIVE BOT CHAT BUTTON -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <!-- Quick Floating Social Icons Pill -->
+      <div class="flex items-center gap-1.5 bg-black/90 border border-white/15 backdrop-blur-xl px-2 py-1.5 rounded-full shadow-xl">
+        <!-- Telegram Floating Icon -->
+        <a href="#" onclick="openSocialDirect('telegram', event)" title="Direct Telegram Chat"
+           class="w-9 h-9 rounded-full bg-[#229ED9]/20 hover:bg-[#229ED9] text-[#38BDF8] hover:text-white border border-[#229ED9]/40 flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+
+        <!-- WhatsApp Floating Icon -->
+        <a href="#" onclick="openSocialDirect('whatsapp', event)" title="Direct WhatsApp Chat"
+           class="w-9 h-9 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#4ADE80] hover:text-white border border-[#25D366]/40 flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+        </a>
+
+        <!-- Viber Floating Icon -->
+        <a href="#" onclick="openSocialDirect('viber', event)" title="Direct Viber Chat"
+           class="w-9 h-9 rounded-full bg-[#7360F2]/20 hover:bg-[#7360F2] text-[#A78BFA] hover:text-white border border-[#7360F2]/40 flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.678.633 9.778c-.066 3.1-.157 8.912 5.432 10.489h.005l-.005 2.404s-.037.975.605 1.173c.777.242 1.234-.5 1.977-1.302.408-.44.971-1.087 1.397-1.582 3.854.324 6.817-.417 7.157-.527.78-.252 5.195-.817 5.915-6.673.742-6.038-.362-9.85-2.345-11.559-.599-.551-2.996-2.299-8.338-2.323 0 0-.392-.024-1.035-.016zm.065 1.699c.549-.004.883.016.883.016 4.544.018 6.718 1.384 7.224 1.849 1.685 1.452 2.556 4.918 1.93 10.025-.61 4.953-4.234 5.263-4.895 5.475-.285.092-2.893.74-6.178.526 0 0-2.448 2.952-3.214 3.72-.124.124-.267.171-.363.149-.136-.034-.174-.195-.171-.432.004-.353.021-4.384.021-4.384-4.749-1.318-4.469-6.283-4.414-8.905.054-2.623.549-4.777 2.009-6.228 1.969-1.805 5.498-1.792 7.128-1.811zm.195 2.662c-.433 0-.433.666 0 .666 2.385.018 4.308 1.968 4.324 4.383 0 .434.664.434.664 0-.018-2.78-2.238-5.028-4.988-5.049zm-3.29.669c-.344.018-.682.164-.956.433-.523.516-.994 1.242-1.084 1.999-.127 1.07.269 2.357 1.158 3.914 1.339 2.345 3.314 4.19 5.565 5.2 1.258.564 2.288.786 3.133.679.754-.095 1.483-.567 1.999-1.091.434-.441.529-1.031.247-1.539-.403-.727-1.374-1.464-2.161-1.95-.491-.303-1.089-.215-1.465.217l-.528.607c-.248.285-.655.367-.994.2-1.425-.705-2.583-1.864-3.289-3.288-.167-.338-.085-.745.2-.993l.607-.528c.432-.376.52-.974.217-1.465-.486-.787-1.223-1.758-1.95-2.161-.217-.12-.463-.179-.706-.166zm3.743.778c-.433-.025-.474.639-.041.665 1.564.093 2.813 1.348 2.899 2.912.025.433.69.396.665-.038-.104-1.915-1.63-3.449-3.523-3.539zm.455 1.429c-.431-.042-.496.621-.065.663.776.076 1.391.696 1.462 1.472.039.431.703.371.663-.061-.096-1.069-.942-1.923-2.06-2.074z"/></svg>
+        </a>
+      </div>
+
+      <!-- Main Live Support Bot Launcher Button -->
+      <button type="button" onclick="toggleSupportChat()" id="live-chat-launcher"
+              class="relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-white text-black font-semibold text-xs sm:text-sm shadow-2xl shadow-sky-500/25 hover:bg-sky-300 transition">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span class="font-display font-bold tracking-wide">LIVE CHAT</span>
+        <span id="unread-chat-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-black text-white text-[10px] font-bold">1</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // Global State
+    let currentCurrency = 'USD';
+    let selectedCondition = 'new';
+
+    // Service Plans Dataset
+    const servicePlans = [
+      {
+        id: 'res-100',
+        category: 'residential',
+        badge: 'RESIDENTIAL // VALUE',
+        name: 'Residential 100 Mbps',
+        usd: 55,
+        speed: 'Up to 100 Mbps',
+        data: 'Unlimited Data',
+        bestFor: 'လူ ၁–၃ ဦးရှိ အိမ်ထောင်စုများနှင့် ပုံမှန်အင်တာနက်အသုံးပြုသူများ',
+        highlight: false
+      },
+      {
+        id: 'res-200',
+        category: 'residential',
+        badge: 'RESIDENTIAL // POPULAR',
+        name: 'Residential 200 Mbps',
+        usd: 85,
+        speed: 'Up to 200 Mbps',
+        data: 'Unlimited Data',
+        bestFor: 'မိသားစုသုံး၊ 4K Streaming နှင့် Work From Home သမားများ',
+        highlight: true
+      },
+      {
+        id: 'res-max',
+        category: 'residential',
+        badge: 'RESIDENTIAL // MAX',
+        name: 'Residential Max',
+        usd: 130,
+        speed: 'Up to 400+ Mbps',
+        data: 'Unlimited High-Speed',
+        bestFor: 'အမြန်နှုန်းအမြင့်ဆုံး လိုအပ်သော အိမ်နှင့် အသေးစားရုံးခန်းများ',
+        highlight: false
+      },
+      {
+        id: 'roam-100',
+        category: 'roam',
+        badge: 'ROAM // PORTABLE',
+        name: 'Roam 100GB',
+        usd: 55,
+        speed: 'Up to 250+ Mbps',
+        data: '100GB High-Speed + Unlimited Low-Speed',
+        bestFor: 'Starlink Mini ဖြင့် ခရီးသွားသူများနှင့် Backup အင်တာနက်သုံးသူများ',
+        highlight: false
+      },
+      {
+        id: 'roam-300',
+        category: 'roam',
+        badge: 'ROAM // TRAVELER',
+        name: 'Roam 300GB',
+        usd: 80,
+        speed: 'Up to 300+ Mbps',
+        data: '300GB High-Speed + Unlimited Low-Speed',
+        bestFor: 'နယ်လှည့်ခရီးသွားလာသူများနှင့် Mobile Office အသုံးပြုသူများ',
+        highlight: false
+      },
+      {
+        id: 'roam-unl',
+        category: 'roam',
+        badge: 'ROAM // GLOBAL',
+        name: 'Roam Unlimited',
+        usd: 175,
+        speed: 'Up to 350+ Mbps',
+        data: 'Unlimited Mobile & In-Motion Data',
+        bestFor: 'ကားပေါ် (In-Motion) နှင့် နိုင်ငံတကာ 160+ နိုင်ငံတွင် အကန့်အသတ်မရှိသုံးရန်',
+        highlight: true
+      },
+      {
+        id: 'priority-local',
+        category: 'priority',
+        badge: 'BUSINESS // SLA 99.9%',
+        name: 'Local / Global Priority',
+        usd: 95,
+        speed: '250 – 450+ Mbps (Priority)',
+        data: '50GB – 1TB+ Priority Data',
+        bestFor: 'ကုမ္ပဏီကြီးများ၊ စက်ရုံများ၊ သင်္ဘောနှင့် Public IP လိုအပ်သော လုပ်ငန်းများ',
+        highlight: false
+      },
+      {
+        id: 'standby',
+        category: 'roam',
+        badge: 'PAUSE // KEEP-ALIVE',
+        name: 'Standby Mode',
+        usd: 10,
+        speed: 'Up to 500 Kbps',
+        data: 'Unlimited Low-Speed Emergency',
+        bestFor: 'စက်မသုံးသေးဘဲ ခေတ္တနားထားချိန်တွင် အကောင့်မပိတ်ဘဲ ထိန်းသိမ်းထားရန်',
+        highlight: false
+      }
+    ];
+
+    // Hardware Models Dataset (New & Used Transfer-Ready Prices)
+    const hardwareModels = [
+      {
+        key: 'mini',
+        tag: 'ULTRA-PORTABLE // DC POWER',
+        name: 'Starlink Mini (Built-in Wi-Fi)',
+        newPrice: 199,
+        usedPriceMin: 110,
+        usedPriceMax: 175,
+        calcNew: 199,
+        calcUsed: 145,
+        specs: [
+          'ကျောပိုးအိတ်ထဲ ထည့်သယ်နိုင်သော Laptop အရွယ်အစား (1.1 kg)',
+          'Wi-Fi Router တစ်ပါတည်း ပါဝင်ပြီး 12V–48V DC / USB-C PD ဖြင့် သုံးနိုင်သည်',
+          'Power စားသုံးမှု အလွန်နည်းပါးခြင်း (20W – 35W ဝန်းကျင်သာ)'
+        ],
+        resetNote: 'ကျောဘက်ရှိ Reset Icon နေရာကို Pin ဖြင့် 3–5 စက္ကန့် ဖိနှိပ်ပြီး LED မီးလင်းလာပါက Reset ဖြစ်ပါပြီ။',
+        svg: `
+          <svg class="w-16 h-16 text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="16" y="10" width="32" height="40" rx="4" fill="rgba(56,189,248,0.08)"/>
+            <path d="M22 50L18 56M42 50L46 56" stroke-linecap="round"/>
+            <circle cx="32" cy="30" r="5" stroke-dasharray="2 2"/>
+          </svg>`
+      },
+      {
+        key: 'gen3',
+        tag: 'BEST ALL-ROUNDER // WI-FI 6',
+        name: 'Starlink Standard (Gen 3 / V4)',
+        newPrice: 299,
+        usedPriceMin: 185,
+        usedPriceMax: 255,
+        calcNew: 299,
+        calcUsed: 220,
+        specs: [
+          'Kickstand ဒီဇိုင်းအသစ် + Dual LAN Port ပါဝင်သော Gen 3 Wi-Fi 6 Router',
+          'အမြန်နှုန်း 400+ Mbps အထိ ရရှိနိုင်ပြီး ရာသီဥတုဒဏ် IP67 ခံနိုင်ရည်ရှိသည်',
+          'အိမ်သုံး (Residential) နှင့် ရုံးခန်းများအတွက် အသင့်တော်ဆုံး Model'
+        ],
+        resetNote: 'Gen 3 Router ၏ LAN Port အဖုံးအောက်ရှိ Reset Pinhole ကို Pin ဖြင့် 3–5 စက္ကန့် ဖိနှိပ်ပါ။',
+        svg: `
+          <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="12" y="8" width="40" height="44" rx="4" fill="rgba(255,255,255,0.06)"/>
+            <path d="M20 52L14 58M44 52L50 58" stroke-linecap="round"/>
+            <path d="M20 20H44" stroke-opacity="0.35"/>
+          </svg>`
+      },
+      {
+        key: 'gen2',
+        tag: 'MOTORIZED // BUDGET USED',
+        name: 'Starlink Standard Actuated (Gen 2)',
+        newPrice: 250,
+        usedPriceMin: 140,
+        usedPriceMax: 205,
+        calcNew: 250,
+        calcUsed: 175,
+        specs: [
+          'မော်တာဖြင့် ဂြိုဟ်တုရှိရာဘက်သို့ အလိုအလျောက် ချိန်ညှိပေးသည့် Dish',
+          'Used ဈေးကွက်တွင် ဈေးအသက်သာဆုံး ရရှိနိုင်သော စက်အမျိုးအစား',
+          'LAN ကြိုးထိုးရန် Starlink Ethernet Adapter သီးသန့်လိုအပ်သည်'
+        ],
+        resetNote: 'Router Power ကြိုးကို 6 ကြိမ် ဆက်တိုက် (2–3 စက္ကန့်ခြားစီ) ဖြုတ်လိုက် တပ်လိုက် ပြုလုပ်ခြင်းဖြင့် Factory Reset ချရပါမည်။',
+        svg: `
+          <svg class="w-16 h-16 text-slate-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="14" y="8" width="36" height="28" rx="3" fill="rgba(255,255,255,0.05)"/>
+            <path d="M32 36V54M20 54H44" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        key: 'hp',
+        tag: 'ENTERPRISE & MARITIME',
+        name: 'Starlink High Performance / Flat HP',
+        newPrice: 1499,
+        usedPriceMin: 950,
+        usedPriceMax: 1350,
+        calcNew: 1499,
+        calcUsed: 1150,
+        specs: [
+          'မြင်ကွင်းကျယ် (Wide Field of View) ပါရှိပြီး မိုးသည်းထန်ချိန်တွင် လိုင်းပိုငြိမ်သည်',
+          'ပင်လယ်ပြင်သုံး သင်္ဘောများ (Maritime) နှင့် ကားကြီးများပေါ်တွင် အသုံးပြုနိုင်သည်',
+          'High-Demand စီးပွားရေးလုပ်ငန်းများနှင့် Priority Plan များအတွက် အထူးထုတ်လုပ်ထားသည်'
+        ],
+        resetNote: 'High Performance Power Supply နှင့် ချိတ်ဆက်ထားသော Router (Gen 2 / Gen 3) အမျိုးအစားအလိုက် Reset ပြုလုပ်ပါ။',
+        svg: `
+          <svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="10" y="12" width="44" height="36" rx="5" fill="rgba(251,191,36,0.08)"/>
+            <path d="M16 48L12 56M48 48L52 56M32 48V56" stroke-linecap="round"/>
+            <rect x="18" y="18" width="28" height="24" rx="2" stroke-opacity="0.4"/>
+          </svg>`
+      }
+    ];
+
+    // Router Reset Tab Content
+    const resetInstructions = {
+      gen3: `
+        <p class="font-bold text-white">Starlink Gen 3 Router Factory Reset:</p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>Router အနောက်ဘက်ရှိ ရာဘာအဖုံးကို ဖွင့်ပါ။</li>
+          <li>LAN Port များဘေးရှိ <strong>Reset Pinhole</strong> အပေါက်ငယ်ထဲသို့ Paperclip/Pin ဖြင့် <strong>3 မှ 5 စက္ကန့်</strong> ဖိနှိပ်ပါ။</li>
+          <li>အရှေ့ဘက် LED မီးလုံး အပြာရောင်/အဖြူရောင် မှိတ်တုတ်မှိတ်တုတ် ဖြစ်လာပါက လွှတ်လိုက်ပါ။</li>
+          <li>ခဏစောင့်ပြီး Wi-Fi List တွင် <code class="text-sky-300">STARLINK</code> ပေါ်လာပါက App မှတစ်ဆင့် နာမည်နှင့် Password အသစ်ပြန်ပေးပါ။</li>
+        </ol>`,
+      mini: `
+        <p class="font-bold text-white">Starlink Mini Factory Reset:</p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>Starlink Mini စက်ကို Power ဖွင့်ထားပါ။</li>
+          <li>စက်၏ ကျောဘက် DC Power အပေါက်ဘေးရှိ <strong>Reset Icon</strong> နေရာကို Pin ဖြင့် <strong>3 မှ 5 စက္ကန့်</strong> ခန့် ဖိနှိပ်ပါ။</li>
+          <li>LED မီးလုံး လျင်မြန်စွာ မှိတ်တုတ်မှိတ်တုတ် ဖြစ်ပြီး ပြန်ငြိမ်သွားပါက စက်အသစ်အတိုင်း Reset ဖြစ်သွားပါပြီ။</li>
+        </ol>`,
+      gen2: `
+        <p class="font-bold text-white">Starlink Gen 2 (Actuated) Router Reset:</p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>Gen 2 Router တွင် Reset ခလုတ် သီးသန့်မပါရှိပါ။</li>
+          <li>AC Power ပလပ်ကြိုးကို <strong>6 ကြိမ် ဆက်တိုက်</strong> (တစ်ကြိမ်လျှင် 2–3 စက္ကန့်ခြား၍) ဖြုတ်လိုက် ပြန်တပ်လိုက် ပြုလုပ်ပါ။</li>
+          <li>6 ကြိမ်မြောက် ပြန်တပ်ပြီးနောက် Router အောက်ခြေမီးလုံး လင်းလာပြီး မူလ <code class="text-sky-300">STARLINK</code> Wi-Fi ပြန်ပေါ်လာပါမည်။</li>
+        </ol>`
+    };
+
+    // Format Currency Helper
+    function formatMoney(usdAmount) {
+      if (currentCurrency === 'USD') {
+        return `$${usdAmount.toLocaleString()}`;
+      } else {
+        const rate = parseFloat(document.getElementById('calc-rate')?.value) || 4500;
+        const mmk = Math.round(usdAmount * rate);
+        return `${mmk.toLocaleString()} Ks`;
+      }
+    }
+
+    // Set Currency Mode (USD / MMK)
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      const btnUsd = document.getElementById('btn-usd');
+      const btnMmk = document.getElementById('btn-mmk');
+
+      if (currency === 'USD') {
+        btnUsd.className = 'px-2.5 py-1 rounded-full font-display font-semibold bg-white text-black transition';
+        btnMmk.className = 'px-2.5 py-1 rounded-full font-display font-semibold text-slate-300 hover:text-white transition';
+      } else {
+        btnMmk.className = 'px-2.5 py-1 rounded-full font-display font-semibold bg-white text-black transition';
+        btnUsd.className = 'px-2.5 py-1 rounded-full font-display font-semibold text-slate-300 hover:text-white transition';
+      }
+
+      renderPlans(activePlanFilter);
+      renderModels();
+      calculateTotal();
+    }
+
+    // Render Service Plans
+    let activePlanFilter = 'all';
+    function renderPlans(filter = 'all') {
+      activePlanFilter = filter;
+      const grid = document.getElementById('plans-grid');
+      const filtered = filter === 'all' ? servicePlans : servicePlans.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(plan => `
+        <div class="sl-card rounded-2xl p-6 flex flex-col justify-between ${plan.highlight ? 'border-sky-400/50 ring-1 ring-sky-400/20' : ''}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-display tracking-widest uppercase px-2.5 py-1 rounded-md ${plan.highlight ? 'bg-sky-500/20 text-sky-300' : 'bg-white/10 text-slate-300'}">
+                ${plan.badge}
+              </span>
+              ${plan.highlight ? '<span class="text-[11px] font-semibold text-emerald-400">★ Popular</span>' : ''}
+            </div>
+
+            <h3 class="text-lg font-bold text-white">${plan.name}</h3>
+
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-display text-3xl font-bold text-white">${formatMoney(plan.usd)}</span>
+              <span class="text-xs text-slate-400">/ လစဉ်</span>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Speed:</span>
+                <span class="text-white font-medium">${plan.speed}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Data Quota:</span>
+                <span class="text-sky-300 font-medium text-right">${plan.data}</span>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">သင့်တော်သူ:</strong> ${plan.bestFor}
+            </p>
+          </div>
+
+          <button onclick="selectPlanForCalc(${plan.usd})" class="mt-6 w-full py-2.5 px-4 rounded-xl border border-white/20 bg-white/[0.04] hover:bg-white hover:text-black text-xs font-semibold text-white transition">
+            ဒီ Plan ဖြင့် ကုန်ကျစရိတ်တွက်မည် →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterPlans(filter) {
+      document.querySelectorAll('.plan-filter-btn').forEach(btn => {
+        if (btn.dataset.planFilter === filter) {
+          btn.className = 'plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-black transition';
         } else {
+          btn.className = 'plan-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition';
+        }
+      });
+      renderPlans(filter);
+    }
+
+    // Render Hardware Models (New & Used Prices)
+    function renderModels() {
+      const grid = document.getElementById('models-grid');
+      grid.innerHTML = hardwareModels.map(m => `
+        <div class="sl-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[10px] font-display tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 text-sky-300">
+                  ${m.tag}
+                </span>
+                <h3 class="mt-2.5 text-lg sm:text-xl font-bold text-white">${m.name}</h3>
+              </div>
+              <div class="shrink-0 p-2 rounded-xl bg-white/[0.03] border border-white/10">
+                ${m.svg}
+              </div>
+            </div>
+
+            <!-- New vs Used Price Comparison Box -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-black/60 border border-white/10 p-3.5">
+                <div class="text-[11px] text-slate-400">စက်အသစ် (Brand New)</div>
+                <div class="mt-1 font-display text-lg sm:text-xl font-bold text-white">${formatMoney(m.newPrice)}</div>
+                <div class="text-[10px] text-slate-500">Official Retail Ref.</div>
+              </div>
+              <div class="rounded-xl bg-emerald-950/20 border border-emerald-400/30 p-3.5">
+                <div class="text-[11px] text-emerald-300 font-medium">Used Price (Transfer-Ready)</div>
+                <div class="mt-1 font-display text-lg sm:text-xl font-bold text-emerald-400">
+                  ${formatMoney(m.usedPriceMin)} – ${formatMoney(m.usedPriceMax)}
+                </div>
+                <div class="text-[10px] text-emerald-300/70">စက်အခြေအနေပေါ်မူတည်သည်</div>
+              </div>
+            </div>
+
+            <!-- Specs List -->
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+              ${m.specs.map(s => `
+                <li class="flex items-start gap-2">
+                  <span class="text-sky-400 mt-0.5">▹</span>
+                  <span>${s}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <button onclick="selectModelForCalc('${m.key}', 'new')" class="flex-1 py-2 px-3 rounded-xl bg-white text-black font-semibold text-xs hover:bg-slate-200 transition">
+              အသစ်ဈေးဖြင့် တွက်ရန်
+            </button>
+            <button onclick="selectModelForCalc('${m.key}', 'used')" class="flex-1 py-2 px-3 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 font-semibold text-xs hover:bg-emerald-500/20 transition">
+              Used ဈေးဖြင့် တွက်ရန်
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Reset Tabs Logic
+    function showResetTab(tabKey) {
+      ['gen3', 'mini', 'gen2'].forEach(k => {
+        const el = document.getElementById(`reset-tab-${k}`);
+        if (k === tabKey) {
+          el.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-black transition';
+        } else {
+          el.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        }
+      });
+      document.getElementById('reset-content').innerHTML = resetInstructions[tabKey];
+    }
+
+    // Checklist Progress Logic
+    function updateChecklist() {
+      const boxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const badge = document.getElementById('checklist-progress');
+      badge.textContent = `${checked} / ${boxes.length} Completed`;
+      if (checked === boxes.length) {
+        badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-display text-xs font-bold';
+        badge.textContent = '✓ Ready for New Account!';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-display text-xs font-bold';
+      }
+    }
+
+    // Calculator Controls
+    function setCondition(cond) {
+      selectedCondition = cond;
+      const btnNew = document.getElementById('cond-new');
+      const btnUsed = document.getElementById('cond-used');
+      const badge = document.getElementById('summary-badge');
+
+      if (cond === 'new') {
+        btnNew.className = 'py-3 px-4 rounded-xl border border-sky-400 bg-sky-500/15 text-white text-xs sm:text-sm font-semibold transition';
+        btnUsed.className = 'py-3 px-4 rounded-xl border border-white/15 bg-white/[0.03] text-slate-300 text-xs sm:text-sm font-semibold hover:text-white transition';
+        badge.textContent = 'BRAND NEW KIT';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[11px] font-semibold';
+      } else {
+        btnUsed.className = 'py-3 px-4 rounded-xl border border-emerald-400 bg-emerald-500/15 text-white text-xs sm:text-sm font-semibold transition';
+        btnNew.className = 'py-3 px-4 rounded-xl border border-white/15 bg-white/[0.03] text-slate-300 text-xs sm:text-sm font-semibold hover:text-white transition';
+        badge.textContent = 'USED (TRANSFER-READY)';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold';
+      }
+      calculateTotal();
+    }
+
+    function calculateTotal() {
+      const modelKey = document.getElementById('calc-model').value;
+      const planUsd = parseFloat(document.getElementById('calc-plan').value) || 85;
+      const rate = parseFloat(document.getElementById('calc-rate').value) || 4500;
+
+      const modelObj = hardwareModels.find(m => m.key === modelKey) || hardwareModels[1];
+      const hwUsd = selectedCondition === 'new' ? modelObj.calcNew : modelObj.calcUsed;
+      const totalUsd = hwUsd + planUsd;
+      const totalMmk = Math.round(totalUsd * rate);
+
+      document.getElementById('out-hw-usd').textContent = `$${hwUsd.toLocaleString()}`;
+      document.getElementById('out-plan-usd').textContent = `$${planUsd.toLocaleString()}`;
+      document.getElementById('out-total-usd').textContent = `$${totalUsd.toLocaleString()} USD`;
+      document.getElementById('out-total-mmk').textContent = `≈ ${totalMmk.toLocaleString()} MMK`;
+    }
+
+    function selectModelForCalc(modelKey, cond) {
+      document.getElementById('calc-model').value = modelKey;
+      setCondition(cond);
+      document.getElementById('billing-calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectPlanForCalc(planUsd) {
+      const select = document.getElementById('calc-plan');
+      for (let i = 0; i < select.options.length; i++) {
+        if (parseFloat(select.options[i].value) === planUsd) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      calculateTotal();
+      document.getElementById('billing-calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Billing Portal Interactive Preview Logic
+    let portalOverageEnabled = false;
+    function toggleOveragePreview() {
+      portalOverageEnabled = !portalOverageEnabled;
+      const btn = document.getElementById('toggle-overage-btn');
+      if (portalOverageEnabled) {
+        btn.textContent = 'ON ($2.00/GB)';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-400/50 bg-amber-500/20 text-amber-300 transition shrink-0';
+      } else {
+        btn.textContent = 'OFF (Safe)';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-white/5 text-slate-300 hover:text-white transition shrink-0';
+      }
+    }
+
+    function setPortalBalanceState(state) {
+      const dueAmount = document.getElementById('portal-due-amount');
+      const dueStatus = document.getElementById('portal-due-status');
+      const pill = document.getElementById('portal-transfer-pill');
+      const warning = document.getElementById('portal-transfer-warning');
+      const btnPaid = document.getElementById('btn-bal-paid');
+      const btnUnpaid = document.getElementById('btn-bal-unpaid');
+
+      if (state === 'paid') {
+        dueAmount.textContent = '$0.00';
+        dueAmount.className = 'mt-1 font-display text-xl font-bold text-emerald-400';
+        dueStatus.textContent = 'Auto-Pay Enabled';
+        pill.textContent = '✓ Balance $0.00 (Transfer Eligible)';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-400/30 text-emerald-300';
+        warning.className = 'mt-4 rounded-xl bg-emerald-950/25 border border-emerald-400/25 px-4 py-2.5 text-xs text-emerald-300 flex items-center justify-between gap-2';
+        warning.innerHTML = '<span>✓ လက်ကျန်ငွေရှင်းပြီးဖြစ်၍ Device အောက်ရှိ <strong>Transfer</strong> ခလုတ်ကို နှိပ်နိုင်ပါပြီ။</span><a href="#transfer-guide" class="underline font-semibold shrink-0">Transfer ကြည့်ရန် ↓</a>';
+        btnPaid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-black transition';
+        btnUnpaid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-white/5 text-slate-300 hover:text-white transition';
+      } else {
+        dueAmount.textContent = '$85.00';
+        dueAmount.className = 'mt-1 font-display text-xl font-bold text-rose-400';
+        dueStatus.textContent = 'Payment Past Due';
+        pill.textContent = '✕ Balance Due (Transfer Locked)';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-400/30 text-rose-300';
+        warning.className = 'mt-4 rounded-xl bg-rose-950/30 border border-rose-400/30 px-4 py-2.5 text-xs text-rose-200 flex items-center justify-between gap-2';
+        warning.innerHTML = '<span>⚠ လက်ကျန် Billing အကြွေး ($85.00) ရှိနေသဖြင့် ငွေမရှင်းမချင်း <strong>Transfer</strong> လုပ်၍ မရပါ။</span>';
+        btnUnpaid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500 text-white transition';
+        btnPaid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-white/5 text-slate-300 hover:text-white transition';
+      }
+    }
+
+    function copyPortalUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'https://starlinkbillingmm.vercel.app/';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copy-portal-btn');
+      const originalText = btn.textContent;
+      btn.textContent = '✓ ကူးယူပြီးပါပြီ';
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 2000);
+    }
+
+    // =========================================================================
+    // LIVE SUPPORT CHAT BOT & DIRECT SOCIAL CHAT (TELEGRAM / WHATSAPP / VIBER)
+    // =========================================================================
+    const defaultSocialConfig = {
+      telegram: 'starlinkbillingmm',
+      whatsapp: '959790000000',
+      viber: '+959790000000'
+    };
+
+    function getSocialConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('sl_mm_social_cfg') || '{}');
+        return { ...defaultSocialConfig, ...saved };
+      } catch (e) {
+        return defaultSocialConfig;
+      }
+    }
+
+    function toggleSocialSettings() {
+      const drawer = document.getElementById('social-settings-drawer');
+      const cfg = getSocialConfig();
+      document.getElementById('cfg-telegram').value = cfg.telegram;
+      document.getElementById('cfg-whatsapp').value = cfg.whatsapp;
+      document.getElementById('cfg-viber').value = cfg.viber;
+      drawer.classList.toggle('hidden');
+    }
+
+    function saveSocialSettings() {
+      const tg = document.getElementById('cfg-telegram').value.trim().replace(/^@/, '') || defaultSocialConfig.telegram;
+      const wa = document.getElementById('cfg-whatsapp').value.trim().replace(/[^0-9]/g, '') || defaultSocialConfig.whatsapp;
+      const vb = document.getElementById('cfg-viber').value.trim() || defaultSocialConfig.viber;
+      localStorage.setItem('sl_mm_social_cfg', JSON.stringify({ telegram: tg, whatsapp: wa, viber: vb }));
+      document.getElementById('social-settings-drawer').classList.add('hidden');
+      appendBotMessage('✓ Telegram, WhatsApp နှင့် Viber Direct Chat Contact များကို သိမ်းဆည်းပြီးပါပြီ။');
+    }
+
+    function openSocialDirect(platform, event) {
+      if (event) event.preventDefault();
+      const cfg = getSocialConfig();
+      const modelEl = document.getElementById('calc-model');
+      const modelName = modelEl ? modelEl.options[modelEl.selectedIndex].text : 'Starlink Kit';
+      const prefillText = encodeURIComponent(`မင်္ဂလာပါ Starlink MM Support ခင်ဗျာ။ (${modelName}) Billing / Transfer / Price အကြောင်း မေးမြန်းလိုပါသည်။`);
+
+      let url = '';
+      if (platform === 'telegram') {
+        url = `https://t.me/${cfg.telegram}?text=${prefillText}`;
+      } else if (platform === 'whatsapp') {
+        const cleanWa = cfg.whatsapp.replace(/[^0-9]/g, '');
+        url = `https://wa.me/${cleanWa}?text=${prefillText}`;
+      } else if (platform === 'viber') {
+        const encodedNumber = encodeURIComponent(cfg.viber);
+        url = `viber://chat?number=${encodedNumber}`;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleSupportChat(forceState) {
+      const win = document.getElementById('support-chat-window');
+      const badge = document.getElementById('unread-chat-badge');
+      const isHidden = win.classList.contains('hidden');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (shouldOpen) {
+        win.classList.remove('hidden');
+        if (badge) badge.classList.add('hidden');
+        setTimeout(() => {
+          document.getElementById('support-chat-input')?.focus();
+        }, 100);
+      } else {
+        win.classList.add('hidden');
+      }
+    }
+
+    function getCurrentTimeStr() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById('support-chat-messages');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex flex-col items-end';
+      bubble.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-sky-500 text-black font-medium px-3.5 py-2.5 text-xs sm:text-sm shadow">
+          ${escapeHtml(text)}
+        </div>
+        <span class="text-[10px] text-slate-500 mt-1">${getCurrentTimeStr()}</span>
+      `;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendBotMessage(htmlContent) {
+      const container = document.getElementById('support-chat-messages');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex flex-col items-start';
+      bubble.innerHTML = `
+        <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-white/[0.07] border border-white/10 text-slate-200 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed space-y-2">
+          ${htmlContent}
+        </div>
+        <span class="text-[10px] text-slate-500 mt-1">Starlink MM Bot • ${getCurrentTimeStr()}</span>
+      `;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function generateBotReply(query) {
+      const q = query.toLowerCase();
+
+      if (q.includes('transfer') || q.includes('လွှဲ') || q.includes('အသစ်တိုင်း')) {
+        return `
+          <p class="font-bold text-sky-300">Starlink Transfer လုပ်နည်း အကျဉ်းချုပ်:</p>
+          <p>Transfer ခလုတ်နှိပ်ရုံဖြင့် စက်မှာ အသစ်တိုင်း မဖြစ်သေးပါ။ အောက်ပါအတိုင်း လုပ်ဆောင်ရပါမည်—</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300">
+            <li>Billing Portal တွင် အကြွေး <strong>$0.00</strong> ဖြစ်အောင် ရှင်းပါ။</li>
+            <li>Service Line ကို Cancel လုပ်ပြီး Device အောက်ရှိ <strong>Transfer</strong> ကိုနှိပ်ပါ။</li>
+            <li><strong>Kit Number</strong> နှင့် <strong>Serial Number</strong> ကို သိမ်းထားပါ။</li>
+            <li>Router ကို <strong>Factory Reset</strong> ချပြီး <code class="text-sky-300">starlink.com/activate</code> တွင် အကောင့်အသစ်ဖြင့် ပြန်ထည့်ပါ။</li>
+          </ol>
+        `;
+      }
+
+      if (q.includes('reset') || q.includes('factory') || q.includes('wifi') || q.includes('wi-fi')) {
+        return `
+          <p class="font-bold text-sky-300">Model အလိုက် Factory Reset ချနည်း:</p>
+          <ul class="list-disc list-inside space-y-1 text-slate-300">
+            <li><strong>Gen 3 Router:</strong> LAN Port အဖုံးအောက်ရှိ Reset Pinhole ကို Pin ဖြင့် 3–5 စက္ကန့် ဖိနှိပ်ပါ။</li>
+            <li><strong>Starlink Mini:</strong> ကျောဘက် DC Port ဘေးရှိ Reset နေရာကို Pin ဖြင့် 3–5 စက္ကန့် နှိပ်ပါ။</li>
+            <li><strong>Gen 2 Actuated:</strong> Power ပလပ်ကြိုးကို <strong>6 ကြိမ် ဆက်တိုက်</strong> (2–3 စက္ကန့်ခြား) ဖြုတ်လိုက် တပ်လိုက် လုပ်ပါ။</li>
+          </ul>
+        `;
+      }
+
+      if (q.includes('billing') || q.includes('utc') || q.includes('overage') || q.includes('portal') || q.includes('လစဉ်')) {
+        return `
+          <p class="font-bold text-sky-300">Billing Portal &amp; လစဉ်ကြေး အချက်အလက်:</p>
+          <p>Starlink Billing Cycle ကို <strong>00:00 UTC</strong> (မြန်မာစံတော်ချိန် နံနက် ၆:၃၀) ဖြင့် တွက်ချက်ပါသည်။</p>
+          <p>• Residential: <strong>$55 – $130 / mo</strong><br>• Roam: <strong>$55 – $175 / mo</strong><br>• Standby Mode: <strong>$10 / mo</strong></p>
+          <p><a href="https://starlinkbillingmm.vercel.app/" target="_blank" class="underline text-sky-400 font-semibold">starlinkbillingmm.vercel.app ↗</a> တွင်လည်း တိုက်ရိုက်စစ်ဆေးနိုင်ပါသည်။</p>
+        `;
+      }
+
+      if (q.includes('used') || q.includes('တစ်ပတ်ရစ်') || q.includes('price') || q.includes('စျေး') || q.includes('ဈေး')) {
+        return `
+          <p class="font-bold text-emerald-300">Model အလိုက် Used (Transfer-Ready) ခန့်မှန်းဈေး:</p>
+          <ul class="list-disc list-inside space-y-1 text-slate-300">
+            <li><strong>Starlink Mini:</strong> Used $110 – $175 (အသစ် $199)</li>
+            <li><strong>Gen 3 Standard:</strong> Used $185 – $255 (အသစ် $299)</li>
+            <li><strong>Gen 2 Actuated:</strong> Used $140 – $205 (အသစ် $250)</li>
+          </ul>
+          <p class="text-amber-300 text-[11px]">* Used စက်ဝယ်လျှင် ငွေမချေမီ <code>starlink.com/activate</code> တွင် Kit Number ရိုက်ထည့်စစ်ဆေးပါ။</p>
+        `;
+      }
+
+      if (q.includes('telegram') || q.includes('whatsapp') || q.includes('viber') || q.includes('admin') || q.includes('agent') || q.includes('ဆက်သွယ်')) {
+        return `
+          <p class="font-bold text-white">Admin နှင့် တိုက်ရိုက်စကားပြောရန်:</p>
+          <p>အောက်ပါ Social Channel များမှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်မေးမြန်းနိုင်ပါသည်—</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" onclick="openSocialDirect('telegram', event)" class="px-2.5 py-1 rounded-lg bg-[#229ED9] text-white font-semibold text-xs">Telegram ↗</button>
+            <button type="button" onclick="openSocialDirect('whatsapp', event)" class="px-2.5 py-1 rounded-lg bg-[#25D366] text-black font-semibold text-xs">WhatsApp ↗</button>
+            <button type="button" onclick="openSocialDirect('viber', event)" class="px-2.5 py-1 rounded-lg bg-[#7360F2] text-white font-semibold text-xs">Viber ↗</button>
+          </div>
+        `;
+      }
+
+      return `
+        <p>မေးမြန်းမှုအတွက် ကျေးဇူးတင်ပါသည်။ အောက်ပါခေါင်းစဉ်များကို အမြန်မေးမြန်းနိုင်သလို <strong>Telegram, WhatsApp, Viber</strong> တို့မှလည်း တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်—</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="openSocialDirect('telegram', event)" class="px-2.5 py-1 rounded-lg bg-[#229ED9]/25 border border-[#229ED9]/50 text-[#38BDF8] font-semibold text-[11px]">Telegram Chat</button>
+          <button type="button" onclick="openSocialDirect('whatsapp', event)" class="px-2.5 py-1 rounded-lg bg-[#25D366]/25 border border-[#25D366]/50 text-[#4ADE80] font-semibold text-[11px]">WhatsApp Chat</button>
+          <button type="button" onclick="openSocialDirect('viber', event)" class="px-2.5 py-1 rounded-lg bg-[#7360F2]/25 border border-[#7360F2]/50 text-[#A78BFA] font-semibold text-[11px]">Viber Chat</button>
+        </div>
+      `;
+    }
+
+    function sendQuickPrompt(text) {
+      appendUserMessage(text);
+      showTypingAndReply(text);
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('support-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendUserMessage(text);
+      showTypingAndReply(text);
+    }
+
+    function showTypingAndReply(userText) {
+      const container = document.getElementById('support-chat-messages');
+      const typingId = 'typing-' + Date.now();
+      const typingEl = document.createElement('div');
+      typingEl.id = typingId;
+      typingEl.className = 'flex items-center gap-2 text-[11px] text-sky-300 px-2 py-1';
+      typingEl.innerHTML = `
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce" style="animation-delay:0.15s"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce" style="animation-delay:0.3s"></span>
+        <span>Support Bot ရိုက်နေပါသည်...</span>
+      `;
+      container.appendChild(typingEl);
+      container.scrollTop = container.scrollHeight;
+
+      setTimeout(() => {
+        document.getElementById(typingId)?.remove();
+        appendBotMessage(generateBotReply(userText));
+      }, 450);
+    }
+
+    function resetSupportChat() {
+      const container = document.getElementById('support-chat-messages');
+      container.innerHTML = '';
+      appendBotMessage(`
+        <p class="font-bold text-white">မင်္ဂလာပါ! Starlink MM Live Support မှ ကြိုဆိုပါတယ် 👋</p>
+        <p><strong>Transfer လုပ်နည်း</strong>၊ <strong>Factory Reset</strong>၊ <strong>Billing Portal</strong> နှင့် <strong>Model အလိုက် Used Price</strong> များကို မေးမြန်းနိုင်သလို အပေါ်ရှိ <strong>Telegram / WhatsApp / Viber</strong> ခလုတ်များမှလည်း တိုက်ရိုက်စကားပြောနိုင်ပါသည်။</p>
+      `);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      showResetTab('gen3');
+      renderPlans('all');
+      renderModels();
+      calculateTotal();
+      resetSupportChat();
+    });
+  </script>
+</body>
+</html>
